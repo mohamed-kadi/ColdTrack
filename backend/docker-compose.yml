@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: coldtrack
+      POSTGRES_USER: coldtrack
+      POSTGRES_PASSWORD: coldtrack
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coldtrack -d coldtrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - coldtrack-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  coldtrack-postgres-data:
