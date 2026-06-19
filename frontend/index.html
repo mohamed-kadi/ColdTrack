@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColdTrack Custody Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <section id="login-screen" class="login-shell">
+        <form id="login-form" class="panel login-panel">
+          <p class="eyebrow">ColdTrack</p>
+          <h1>Custody Console</h1>
+          <p class="muted">Track the accountable holder of each cold-chain shipment.</p>
+          <label>Email<input id="login-email" type="email" value="admin@coldtrack.local" required></label>
+          <label>Password<input id="login-password" type="password" value="coldtrack-demo" required></label>
+          <button type="submit">Sign in</button>
+          <p id="login-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="app-screen" class="app-shell hidden">
+        <header>
+          <div>
+            <p class="eyebrow">ColdTrack</p>
+            <h1>Shipment Custody</h1>
+          </div>
+          <button id="logout-button" class="secondary">Sign out</button>
+        </header>
+
+        <div class="grid">
+          <section class="panel">
+            <h2>Onboard participant</h2>
+            <form id="participant-form" class="stack">
+              <label>Name<input id="participant-name" required placeholder="Carrier North"></label>
+              <label>Role
+                <select id="participant-role">
+                  <option value="SUPPLIER">Supplier</option>
+                  <option value="CARRIER">Carrier</option>
+                  <option value="RETAILER">Retailer</option>
+                </select>
+              </label>
+              <button type="submit">Add participant</button>
+            </form>
+            <div id="participant-list" class="participant-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Create shipment</h2>
+            <form id="shipment-form" class="stack">
+              <label>Tracking reference<input id="shipment-reference" required placeholder="CT-2026-001"></label>
+              <label>Origin<input id="shipment-origin" required placeholder="Supplier warehouse"></label>
+              <label>Destination<input id="shipment-destination" required placeholder="Retailer dock"></label>
+              <label>Starting custodian<select id="shipment-participant" required></select></label>
+              <button type="submit">Create shipment</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Active ledger</p>
+              <h2>Shipments</h2>
+            </div>
+            <button id="refresh-button" class="secondary">Refresh</button>
+          </div>
+          <div id="shipment-list" class="shipment-list"></div>
+        </section>
+
+        <section id="shipment-detail" class="panel hidden"></section>
+        <p id="app-error" class="error"></p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
