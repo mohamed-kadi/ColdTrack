@@ -1,0 +1,12 @@
+package com.coldtrack.modules.dataqualitytrust.domain;
+
+public enum AnomalyType {
+    MISSING_TIMESTAMP,
+    MALFORMED_TIMESTAMP,
+    FUTURE_TIMESTAMP,
+    MISSING_TEMPERATURE,
+    MALFORMED_TEMPERATURE,
+    DUPLICATE_OBSERVATION,
+    UNORDERED_SEQUENCE,
+    MISSING_DATA_GAP
+}
